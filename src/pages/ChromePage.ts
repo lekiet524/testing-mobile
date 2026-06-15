@@ -138,20 +138,20 @@ export class ChromePage{
     async openMailFromNotification() {
         await this.driver.terminateApp('com.google.android.gm');
         await this.driver.startActivity('com.google.android.gm','com.google.android.gm.ui.MailActivityGmail' )
-        await this.driver.pause(10000);
+        await this.driver.pause(5000);
     }
 
     async handleGmailLink() {
+        await this.driver.pause(3000);
         const latestMail = await this.driver.$('//android.widget.TextView[@text="Device Registration Invitation"]');
-        
-        if(await latestMail.isDisplayed()) {
-            await latestMail.waitForDisplayed({ timeout: 10000 });
-            await latestMail.click();
-        }
-        const fullTextDisplay = await this.showFullText;
-        if(await fullTextDisplay.isDisplayed()) {
+        await latestMail.waitForDisplayed({ timeout: 10000 });
+        await latestMail.click();
+
+        const textFull = await this.showFullText;
+        if(await textFull.isDisplayed()) {
             await this.showFullText.click();
         }
+       
         await this.swipeUp();
         await this.playStoreLink.click();
     }
