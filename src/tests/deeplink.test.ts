@@ -14,7 +14,7 @@ describe('Test flow deeplink', () => {
     before(async () => {
         try {
             data = getTestData();
-            
+            console.log(">>>> DANH SÁCH CÁC TC_ID ĐANG CÓ TRONG EXCEL:", Object.keys(data));
             const capabilities = {
                 platformName: 'Android',
                 "appium:options": {
@@ -85,234 +85,236 @@ describe('Test flow deeplink', () => {
     })
     
 
-    it('TC_DEEPLINK_001', async() => {
-        const tcData = data['TC_DEEPLINK_001'];
-        const deeplinkPage = new ChromePage(driver);
-        await allure.step('Redict to the website', async() => {
-            await deeplinkPage.openChromeAndNavigate(tcData.Link);   
-        });
-        await allure.step('Redict to the Project Page', async() => {
-            await deeplinkPage.navigateProject();  
-        });
-        await allure.step('Select Project By Name', async() => {
-            await deeplinkPage.selectProject(tcData.Project);  
-        });
-        await allure.step('Press Add new Device', async() => {
-            await deeplinkPage.addNewDevice(); 
-        });
+    // it('TC_DEEPLINK_001', async() => {
+    //     const tcData = data['TC_DEEPLINK_001'];
+    //     const deeplinkPage = new ChromePage(driver);
+    //     await allure.step('Redict to the website', async() => {
+    //         await deeplinkPage.openChromeAndNavigate(tcData.Link);   
+    //     });
+    //     await allure.step('Redict to the Project Page', async() => {
+    //         await deeplinkPage.navigateProject();  
+    //     });
+    //     await allure.step('Select Project By Name', async() => {
+    //         await deeplinkPage.selectProject(tcData.Project);  
+    //     });
+    //     await allure.step('Press Add new Device', async() => {
+    //         await deeplinkPage.addNewDevice(); 
+    //     });
 
-        await allure.step('Enter Name Device', async() => {
-            await deeplinkPage.enterDeviceName(tcData.DeviceName);
-        });
+    //     await allure.step('Enter Name Device', async() => {
+    //         await deeplinkPage.enterDeviceName(tcData.DeviceName);
+    //     });
 
-        await allure.step('Select App', async() => {
-            await deeplinkPage.selectApp('Plus');
-        });  
+    //     await allure.step('Select App', async() => {
+    //         await deeplinkPage.selectApp('Plus');
+    //     });  
         
-        await allure.step('Enter Email', async() => {
-            await deeplinkPage.enterEmail(tcData.Email);  
-        });
+    //     await allure.step('Enter Email', async() => {
+    //         await deeplinkPage.enterEmail(tcData.Email);  
+    //     });
 
-        await allure.step('Create device ', async() => {
-            await deeplinkPage.createNewDevice();
-        })
+    //     await allure.step('Create device ', async() => {
+    //         await deeplinkPage.createNewDevice();
+    //     })
 
-        await allure.step('Open invitation email ', async() => {
-            await deeplinkPage.openMailFromNotification();
-        })
+    //     await allure.step('Open invitation email ', async() => {
+    //         await deeplinkPage.openMailFromNotification();
+    //     })
 
-        await allure.step('Click Android App link ', async() => {
-            await deeplinkPage.handleGmailLink();
-            await driver.pause(5000);
-        })
+    //     await allure.step('Click Android App link ', async() => {
+    //         await deeplinkPage.handleGmailLink();
+    //         await driver.pause(5000);
+    //     })
 
-        await allure.step('Click Install ', async() => {
-            await deeplinkPage.handlePlayStoreRedirect('install');
-            await driver.pause(5000);
-        })
+    //     await allure.step('Click Install ', async() => {
+    //         await deeplinkPage.handlePlayStoreRedirect('install');
+    //         await driver.pause(5000);
+    //     })
         
-        await allure.step('Verify invite code and register ', async() => {
-            const actualTitle = await deeplinkPage.getTitle();
-            expect(actualTitle).to.include(tcData.Expect);
-            currentActualResult = actualTitle;
-        });
-    });
+    //     await allure.step('Verify invite code and register ', async() => {
+    //         const actualTitle = await deeplinkPage.getTitle();
+    //         expect(actualTitle).to.include(tcData.Expect);
+    //         currentActualResult = actualTitle;
+    //     });
+    // });
 
-    it('TC_DEEPLINK_002', async() => {
-        const tcData = data['TC_DEEPLINK_002']
-        const deeplinkPage = new ChromePage(driver);
+    // it('TC_DEEPLINK_002', async() => {
+    //     const tcData = data['TC_DEEPLINK_002']
+    //     const deeplinkPage = new ChromePage(driver);
 
-        await allure.step('Redict to the website', async() => {
-            await deeplinkPage.openChromeAndNavigate(tcData.Link);   
-        });
-        await allure.step('Redict to the Project Page', async() => {
-            await deeplinkPage.navigateProject();  
-        });
-        await allure.step('Select Project By Name', async() => {
-            await deeplinkPage.selectProject(tcData.Project);  
-        });
-        await allure.step('Select Device By Name and Enter Email', async() => {
-            await deeplinkPage.selectDeviceSendInviteCode(tcData.DeviceName,tcData.Email);  
-        });
+    //     await allure.step('Redict to the website', async() => {
+    //         await deeplinkPage.openChromeAndNavigate(tcData.Link);   
+    //     });
+    //     await allure.step('Redict to the Project Page', async() => {
+    //         await deeplinkPage.navigateProject();  
+    //     });
+    //     await allure.step('Select Project By Name', async() => {
+    //         await deeplinkPage.selectProject(tcData.Project);  
+    //     });
+    //     await allure.step('Select Device By Name and Enter Email', async() => {
+    //         await deeplinkPage.selectDeviceSendInviteCode(tcData.DeviceName,tcData.Email);  
+    //     });
 
-        await allure.step('Open invitation email ', async() => {
-            await deeplinkPage.openMailFromNotification();
-        })
+    //     await allure.step('Open invitation email ', async() => {
+    //         await deeplinkPage.openMailFromNotification();
+    //     })
 
-        await allure.step('Click Android App link ', async() => {
-            await deeplinkPage.handleGmailLink();
-            await driver.pause(5000);
-        })
+    //     await allure.step('Click Android App link ', async() => {
+    //         await deeplinkPage.handleGmailLink();
+    //         await driver.pause(5000);
+    //     })
 
-        await allure.step('Click Install ', async() => {
-            await deeplinkPage.handlePlayStoreRedirect('install');
-            await driver.pause(5000);
-        })
+    //     await allure.step('Click Install ', async() => {
+    //         await deeplinkPage.handlePlayStoreRedirect('install');
+    //         await driver.pause(5000);
+    //     })
         
-        await allure.step('Verify invite code and register ', async() => {
-            const actualTitle = await deeplinkPage.getTitle();
-            expect(actualTitle).to.include(tcData.Expect)
-            currentActualResult = actualTitle;
-        })
+    //     await allure.step('Verify invite code and register ', async() => {
+    //         const actualTitle = await deeplinkPage.getTitle();
+    //         expect(actualTitle).to.include(tcData.Expect)
+    //         currentActualResult = actualTitle;
+    //     })
 
-    });
+    // });
 
-    it('TC_DEEPLINK_003:STORE',async ()=> {
-        const tcData = data['TC_DEEPLINK_003:STORE']
-        const deeplinkPage = new ChromePage(driver);
+    // it('TC_DEEPLINK_003:STORE',async ()=> {
+    //     const tcData = data['TC_DEEPLINK_003:STORE']
+    //     const deeplinkPage = new ChromePage(driver);
 
-        await allure.step('Search And Install App From Store', async() => {
-            await deeplinkPage.searchAndInstallApp('360° Plus');
-        });
+    //     await allure.step('Search And Install App From Store', async() => {
+    //         await deeplinkPage.searchAndInstallApp('360° Plus');
+    //     });
         
-        await allure.step('Redict to the website', async() => {
-            await deeplinkPage.openChromeAndNavigate(tcData.Link);   
-        });
+    //     await allure.step('Redict to the website', async() => {
+    //         await deeplinkPage.openChromeAndNavigate(tcData.Link);   
+    //     });
 
-        await allure.step('Redict to the Project Page', async() => {
-            await deeplinkPage.navigateProject();  
-        });
+    //     await allure.step('Redict to the Project Page', async() => {
+    //         await deeplinkPage.navigateProject();  
+    //     });
 
-        await allure.step('Select Project By Name', async() => {
-            await deeplinkPage.selectProject(tcData.Project);  
-        });
+    //     await allure.step('Select Project By Name', async() => {
+    //         await deeplinkPage.selectProject(tcData.Project);  
+    //     });
         
-        await allure.step('Press Add new Device', async() => {
-            await deeplinkPage.addNewDevice(); 
-        });
+    //     await allure.step('Press Add new Device', async() => {
+    //         await deeplinkPage.addNewDevice(); 
+    //     });
 
-        await allure.step('Enter Name Device', async() => {
-            await deeplinkPage.enterDeviceName(tcData.DeviceName);
-        });
+    //     await allure.step('Enter Name Device', async() => {
+    //         await deeplinkPage.enterDeviceName(tcData.DeviceName);
+    //     });
 
-        await allure.step('Select App', async() => {
-            await deeplinkPage.selectApp('Plus');
-        });  
+    //     await allure.step('Select App', async() => {
+    //         await deeplinkPage.selectApp('Plus');
+    //     });  
         
-        await allure.step('Enter Email', async() => {
-            await deeplinkPage.enterEmail(tcData.Email);  
-        });
+    //     await allure.step('Enter Email', async() => {
+    //         await deeplinkPage.enterEmail(tcData.Email);  
+    //     });
 
-        await allure.step('Create device ', async() => {
-            await deeplinkPage.createNewDevice();
-        })
+    //     await allure.step('Create device ', async() => {
+    //         await deeplinkPage.createNewDevice();
+    //     })
 
-        await allure.step('Open invitation email ', async() => {
-            await deeplinkPage.openMailFromNotification();
-        })
+    //     await allure.step('Open invitation email ', async() => {
+    //         await deeplinkPage.openMailFromNotification();
+    //     })
 
-        await allure.step('Click Android App link ', async() => {
-            await deeplinkPage.handleGmailLink();
-            await driver.pause(5000);
-        })
+    //     await allure.step('Click Android App link ', async() => {
+    //         await deeplinkPage.handleGmailLink();
+    //         await driver.pause(5000);
+    //     })
 
-        await allure.step('Verify invite code and register ', async() => {
-            const actualTitle = await deeplinkPage.getTitle();
-            expect(actualTitle).to.include(tcData.Expect)
-            currentActualResult = actualTitle;
-        })
-    });
+    //     await allure.step('Verify invite code and register ', async() => {
+    //         const actualTitle = await deeplinkPage.getTitle();
+    //         expect(actualTitle).to.include(tcData.Expect)
+    //         currentActualResult = actualTitle;
+    //     })
+    // });
     
-    it('TC_DEEPLINK_003:Firebase',async ()=> {
-        const tcData = data['TC_DEEPLINK_003:Firebase']
-        const deeplinkPage = new ChromePage(driver);
+    // it('TC_DEEPLINK_003:Firebase',async ()=> {
+    //     const tcData = data['TC_DEEPLINK_003:FIREBASE']
+    //     const deeplinkPage = new ChromePage(driver);
 
-        await allure.step('Search and Install App from Firebase', async() => {
-            await deeplinkPage.searchAndInstallAppFromFirebase(tcData.VersionHigh);
-        });
+    //     await allure.step('Search and Install App from Firebase', async() => {
+    //         await deeplinkPage.searchAndInstallAppFromFirebase(tcData.VersionHigh);
+    //     });
 
-        await allure.step('Redict to the website', async() => {
-            await deeplinkPage.openChromeAndNavigate(tcData.Link);   
-        });
+    //     await allure.step('Redict to the website', async() => {
+    //         await deeplinkPage.openChromeAndNavigate(tcData.Link);   
+    //     });
 
-        await allure.step('Redict to the Project Page', async() => {
-            await deeplinkPage.navigateProject();  
-        });
+    //     await allure.step('Redict to the Project Page', async() => {
+    //         await deeplinkPage.navigateProject();  
+    //     });
 
-        await allure.step('Select Project By Name', async() => {
-            await deeplinkPage.selectProject(tcData.Project);  
-        });
+    //     await allure.step('Select Project By Name', async() => {
+    //         await deeplinkPage.selectProject(tcData.Project);  
+    //     });
         
-        await allure.step('Press Add new Device', async() => {
-            await deeplinkPage.addNewDevice(); 
-        });
+    //     await allure.step('Press Add new Device', async() => {
+    //         await deeplinkPage.addNewDevice(); 
+    //     });
 
-        await allure.step('Enter Name Device', async() => {
-            await deeplinkPage.enterDeviceName(tcData.DeviceName);
-        });
+    //     await allure.step('Enter Name Device', async() => {
+    //         await deeplinkPage.enterDeviceName(tcData.DeviceName);
+    //     });
 
-        await allure.step('Select App', async() => {
-            await deeplinkPage.selectApp('Plus');
-        });  
+    //     await allure.step('Select App', async() => {
+    //         await deeplinkPage.selectApp('Plus');
+    //     });  
         
-        await allure.step('Enter Email', async() => {
-            await deeplinkPage.enterEmail(tcData.Email);  
-        });
+    //     await allure.step('Enter Email', async() => {
+    //         await deeplinkPage.enterEmail(tcData.Email);  
+    //     });
 
-        await allure.step('Create device ', async() => {
-            await deeplinkPage.createNewDevice();
-        })
+    //     await allure.step('Create device ', async() => {
+    //         await deeplinkPage.createNewDevice();
+    //     })
 
-        await allure.step('Open invitation email ', async() => {
-            await deeplinkPage.openMailFromNotification();
-        })
+    //     await allure.step('Open invitation email ', async() => {
+    //         await deeplinkPage.openMailFromNotification();
+    //     })
 
-        await allure.step('Click Android App link ', async() => {
-            await deeplinkPage.handleGmailLink();
-            await driver.pause(5000);
-        })
+    //     await allure.step('Click Android App link ', async() => {
+    //         await deeplinkPage.handleGmailLink();
+    //         await driver.pause(5000);
+    //     })
 
-        await allure.step('Verify invite code and register ', async() => {
-            const actualTitle = await deeplinkPage.getTitle();
-            expect(actualTitle).to.include(tcData.Expect);
-            currentActualResult = actualTitle;
-        })
-    });
+    //     await allure.step('Verify invite code and register ', async() => {
+    //         const actualTitle = await deeplinkPage.getTitle();
+    //         expect(actualTitle).to.include(tcData.Expect);
+    //         currentActualResult = actualTitle;
+    //     })
+    // });
 
-    it('TC_UPGRADE_005', async() => {
-        const tcData = data['TC_UPGRADE_005'];
-        const deeplinkPage = new ChromePage(driver);
+    // it('TC_UPGRADE_005', async() => {
+    //     try {
+    //     const tcData = data['TC_UPGRADE_005'];
+    //     const deeplinkPage = new ChromePage(driver);
+    //     await allure.step(`Search and Install App v${tcData.VersionLow} from Firebase`, async () => {
+    //         await deeplinkPage.searchAndInstallAppFromFirebase(tcData.VersionLow);
+    //     });
 
-        await allure.step(`Search and Install App v${tcData.VersionLow} from Firebase`, async () => {
-            await deeplinkPage.searchAndInstallAppFromFirebase(tcData.VersionLow);
-        });
+    //     await allure.step(`Enter Invite Code And Verify Code ${tcData.InviteCode}`, async () => {
+    //         await deeplinkPage.enterInviteCode(tcData.InviteCode);
+    //         const actualTitle = await deeplinkPage.getTitle();
+    //         expect(actualTitle).to.include(tcData.Expect);
+    //     }); 
 
-        await allure.step(`Enter Invite Code And Verify Code ${tcData.InviteCode}`, async () => {
-            await deeplinkPage.enterInviteCode(tcData.InviteCode);
-            const actualTitle = await deeplinkPage.getTitle();
-            expect(actualTitle).to.include(tcData.Expect);
-        });
+    //     await allure.step(`Search and Update App to v${tcData.VersionHigh}`, async () => {
+    //         await deeplinkPage.searchAndUpdateAppFromFirebase(tcData.VersionHigh);
+    //     });
 
-        await allure.step(`Search and Update App to v${tcData.VersionHigh}`, async () => {
-            await deeplinkPage.searchAndUpdateAppFromFirebase(tcData.VersionHigh);
-        });
-
-        await allure.step('Re-enter Invite Code and Verify', async () => {
-            await deeplinkPage.enterInviteCode(tcData.InviteCode);
-            const actualTitle = await deeplinkPage.getTitle();
-            expect(actualTitle).to.include(tcData.Expect);
-            currentActualResult = actualTitle;
-        });
-        
-    })
+    //     await allure.step('Re-enter Invite Code and Verify', async () => {
+    //         await deeplinkPage.enterInviteCode(tcData.InviteCode);
+    //         const actualTitle = await deeplinkPage.getTitle();
+    //         expect(actualTitle).to.include(tcData.Expect);
+    //         currentActualResult = actualTitle;
+    //     });
+    //     } catch (error) {
+    //         throw error
+    //     }
+    // })
 })

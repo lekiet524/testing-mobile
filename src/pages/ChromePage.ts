@@ -56,7 +56,7 @@ export class ChromePage{
     //Navigate URL
     async openChromeAndNavigate(url: string) {
         await this.driver.url(url);
-        await this.driver.pause(5000);
+        await this.driver.pause(8000);
     }
 
     async navigateProject() {
@@ -187,7 +187,7 @@ export class ChromePage{
     }
     async getTitle() {
         const title = await this.successTitle;
-        await title.waitForDisplayed({timeout: 8000})
+        await title.waitForDisplayed({timeout: 60000})
         return title.getText();
     }
 

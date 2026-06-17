@@ -15,25 +15,50 @@ export interface ITestData {
 }
 
 export function getTestData(): Record<string, ITestData> {
-    // Đường dẫn tìm đến file TestData.xlsx ở thư mục gốc
     const filePath = path.resolve(process.cwd(), 'TestData.xlsx');
     const workbook = XLSX.readFile(filePath);
     
-    // Lấy Sheet đầu tiên trong file Excel
-    const sheetName = workbook.SheetNames[0]!;
+    const sheetName = workbook.SheetNames[1]!;
     const worksheet = workbook.Sheets[sheetName]!;
+    const rawRows = XLSX.utils.sheet_to_json<any>(worksheet);
     
-    // Chuyển đổi dữ liệu sheet thành mảng JSON
-    const rawData = XLSX.utils.sheet_to_json<ITestData>(worksheet);
-    
-    // Chuyển mảng thành một Object Map lấy TC_ID làm Key để dễ tìm kiếm
     const dataMap: Record<string, ITestData> = {};
-    rawData.forEach(row => {
-        if (row.TC_ID) {
-            dataMap[row.TC_ID.trim()] = row;
-        }
+
+    rawRows.forEach(row => {
+        if (!row.TC_ID || !row.Input) return;
+
+        // XÓA SẠCH KHOẢNG TRẮNG VÀ VIẾT HOA ĐỂ TRÁNH LỖI GÕ THỪA CỦA QA
+        const cleanKey = String(row.TC_ID).replace(/\s+/g, '').toUpperCase();
+
+        const testDataObj: ITestData = {
+            TC_ID: String(row.TC_ID).trim(),
+            Link: '', Project: '', DeviceName: '', Email: '',
+            InviteCode: '', VersionLow: '', VersionHigh: '',
+            Expect: '', Actual: row.Actual ? String(row.Actual).trim() : ''
+        };
+
+        const valueParts = row.Input.split(';').map((p: string) => p.trim());
+        const notePattern = row.Note ? row.Note.trim() : "Link;Project;DeviceName;Email;Expect";
+        const keyParts = notePattern.split(';').map((p: string) => p.trim());
+
+        keyParts.forEach((key: string, index: number) => {
+            const value = valueParts[index];
+            if (!value) return; 
+
+            const lowerKey = key.toLowerCase();
+            if (lowerKey === 'link') testDataObj.Link = value;
+            else if (lowerKey === 'project') testDataObj.Project = value;
+            else if (lowerKey === 'devicename') testDataObj.DeviceName = value;
+            else if (lowerKey === 'email') testDataObj.Email = value;
+            else if (lowerKey === 'invitecode') testDataObj.InviteCode = value;
+            else if (lowerKey === 'versionlow') testDataObj.VersionLow = value;
+            else if (lowerKey === 'versionhigh') testDataObj.VersionHigh = value;
+            else if (lowerKey === 'expect') testDataObj.Expect = value;
+        });
+
+        dataMap[cleanKey] = testDataObj;
     });
-    
+
     return dataMap;
 };
 export function updateExcelResult(tcId: string, actualResult: string): void {
