@@ -12,13 +12,14 @@ export interface ITestData {
     VersionHigh: string;
     Expect: string;
     Actual:string;
+    UDID: string;
 }
 
 export function getTestData(): Record<string, ITestData> {
     const filePath = path.resolve(process.cwd(), 'TestData.xlsx');
     const workbook = XLSX.readFile(filePath);
     
-    const sheetName = workbook.SheetNames[1]!;
+    const sheetName = workbook.SheetNames[0]!;
     const worksheet = workbook.Sheets[sheetName]!;
     const rawRows = XLSX.utils.sheet_to_json<any>(worksheet);
     
@@ -34,7 +35,8 @@ export function getTestData(): Record<string, ITestData> {
             TC_ID: String(row.TC_ID).trim(),
             Link: '', Project: '', DeviceName: '', Email: '',
             InviteCode: '', VersionLow: '', VersionHigh: '',
-            Expect: '', Actual: row.Actual ? String(row.Actual).trim() : ''
+            Expect: '', Actual: row.Actual ? String(row.Actual).trim() : '',
+            UDID: row.UDID ? String(row.UDID).trim() : ''
         };
 
         const valueParts = row.Input.split(';').map((p: string) => p.trim());
@@ -81,21 +83,8 @@ export function updateExcelResult(tcId: string, actualResult: string): void {
     }
 
     if (isFound) {
-        const customHeaderOrder = [
-            "TC_ID", 
-            "Link", 
-            "Project", 
-            "DeviceName", 
-            "Email",
-            "VersionHigh", 
-            "VersionLow", 
-            "InviteCode",
-            "Expect", 
-            "Actual"
-        ];
-
         // Cập nhật lại dữ liệu mới
-        const newWorksheet = XLSX.utils.json_to_sheet(rawData,{ header: customHeaderOrder });
+        const newWorksheet = XLSX.utils.json_to_sheet(rawData);
         workbook.Sheets[sheetName] = newWorksheet;
 
         // Ghi đè

@@ -23,6 +23,7 @@ export class ChromePage{
     private get emailRecipent() {return this.driver.$('//android.widget.EditText[contains(@resource-id, "mat-input-")]')};
     private get sendButton() {return this.driver.$('android=new UiSelector().text("Send")')};
     
+    
 
     //Locator Play Store
     private get playStoreInstallBtn() { return this.driver.$('android=new UiSelector().className("android.widget.Button").instance(1)')}
@@ -31,7 +32,7 @@ export class ChromePage{
     private get searchIconBar() {return this.driver.$('android=new UiSelector().className("android.widget.ImageView").instance(3)')}
     private get playStoreSearchBox() {return this.driver.$('android=new UiSelector().text("Search apps & games")')}
     private get playStoreSearchInput() {return this.driver.$('android=new UiSelector().className("android.widget.EditText")')}
-
+    private get textInstallDone() {return this.driver.$('android=new UiSelector().textContains("Knowmadics Inc")')};
 
 
     //Locator App
@@ -62,6 +63,7 @@ export class ChromePage{
     async navigateProject() {
         await this.menuButton.waitForDisplayed({timeout: 4000})
         await this.menuButton.click();
+        await this.driver.pause(3000);
         await this.projectPage.waitForDisplayed({timeout: 4000})
         await this.projectPage.click();
         await this.driver.pause(3000);
@@ -69,9 +71,8 @@ export class ChromePage{
 
     async selectProject(projectName: string) {
         const projectElement = await this.projectByName(projectName);
-        await projectElement.waitForDisplayed({timeout: 5000});
+        await projectElement.waitForDisplayed({timeout: 60000});
         await projectElement.click();
-        await this.driver.pause(3000)
     }
 
     async addNewDevice() {
@@ -103,7 +104,6 @@ export class ChromePage{
         const appTarget = await this.appOptionByName(app);
         await appTarget.waitForDisplayed({ timeout: 10000});
         await appTarget.click();
-        await this.driver.pause(2000)
     }
 
 
@@ -132,13 +132,13 @@ export class ChromePage{
         await this.nextBtn.click();
         await this.saveBtn.waitForDisplayed({timeout:3000});
         await this.saveBtn.click();
-        await this.driver.pause(8000);
+        await this.driver.pause(3000);
     }
 
     async openMailFromNotification() {
         await this.driver.terminateApp('com.google.android.gm');
         await this.driver.startActivity('com.google.android.gm','com.google.android.gm.ui.MailActivityGmail' )
-        await this.driver.pause(5000);
+        await this.driver.pause(3000);
     }
 
     async handleGmailLink() {
@@ -146,6 +146,7 @@ export class ChromePage{
         const latestMail = await this.driver.$('//android.widget.TextView[@text="Device Registration Invitation"]');
         await latestMail.waitForDisplayed({ timeout: 10000 });
         await latestMail.click();
+        await this.swipeUp();
 
         const textFull = await this.showFullText;
         if(await textFull.isDisplayed()) {
@@ -158,30 +159,31 @@ export class ChromePage{
 
     //Handle play store
     async handlePlayStoreRedirect(action: 'install' | 'open' | 'instanllNotOpen') {
-        await this.driver.pause(3000);
+        await this.driver.pause(2000);
         if(action === 'install') {
             const instalBtn = await this.playStoreInstallBtn;
-            await instalBtn.waitForDisplayed({timeout: 10000});
             await instalBtn.click();
-            console.log('Đã click Install trên Play Store')
+            console.log('Clicked Install on Play Store')
 
-            await this.driver.pause(15000);
+            
             const openBtn = await this.playStoreOpenBtn;
             if(openBtn) {
+                await this.textInstallDone.waitForDisplayed({timeout: 60000})
                 await openBtn.click();
-                console.log('Đã click Open trên Play Store');
+                console.log('Clicked Open on Play Store');
             }
         } 
         else if(action ==='instanllNotOpen') {
             const instalBtn = await this.playStoreInstallBtn;
             await instalBtn.click();
-            console.log('Đã click Install trên Play Store')
+            console.log('Clicked Install on Play Store')
 
             await this.driver.pause(8000);
         }
         else if(action ==='open') {
+            await this.playStoreOpenBtn.click();
             await this.driver.pause(3000);
-            console.log('App đã được mở từ deep link');
+            console.log('App Open');
         }
         
     }
@@ -302,14 +304,12 @@ export class ChromePage{
 
 
     async enterInviteCode(value: string) {
-
         await this.driver.startActivity('com.knowmadics.threesixtyplus','com.knowmadics.app.threesixtyprotect.registration.InviteActivity');
-
         await this.inviteCodeInput.waitForDisplayed({timeout: 3000});
         await this.inviteCodeInput.setValue(value);
         await this.btnRegister.click();
-
         await this.successTitle.waitForDisplayed({timeout: 8000})
-        
     }
+
+    
 }

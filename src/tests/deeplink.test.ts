@@ -4,6 +4,7 @@ import { ChromePage } from "../pages/ChromePage";
 import { expect } from "chai";
 import * as allure from '@wdio/allure-reporter';
 import { getTestData, updateExcelResult } from "../utils/excelReader";
+import { execSync } from "child_process";
 
 let driver : WebdriverIO.Browser;
 let data: Record<string, any>;
@@ -14,9 +15,22 @@ describe('Test flow deeplink', () => {
     before(async () => {
         try {
             data = getTestData();
-            console.log(">>>> DANH SÁCH CÁC TC_ID ĐANG CÓ TRONG EXCEL:", Object.keys(data));
+            //UDID
+            let deviceUdid =process.env.TARGET_UDID ;
+            deviceUdid = deviceUdid ? deviceUdid.trim() : '';
+
+            console.log(`[*] The device is specified in Excel: ${deviceUdid}`);
+            if (deviceUdid && deviceUdid.includes(':')) {
+                try {
+                    console.log(`[*] Detected running over Wi-Fi. Connecting automatically to ${deviceUdid}...`);
+                    execSync(`adb connect ${deviceUdid}`, { timeout: 10000 });
+                } catch (adbError) {
+                    console.warn(`[!] adb connect warning: The device may have been previously connected or has an incorrect IP address.`);
+                }
+            }
             const capabilities = {
                 platformName: 'Android',
+                'appium:udid': deviceUdid,
                 "appium:options": {
                     'automationName': 'UiAutomator2',
                     'appPackage': 'com.android.chrome',   
@@ -33,20 +47,20 @@ describe('Test flow deeplink', () => {
             driver = await remote({ path: '/', port: 4723, capabilities });
             console.log('Session successfully initiated');
         } catch (error) {
-            console.error('!!! KHÔNG THỂ KHỞI TẠO SESSION DRIVER !!!');
+            console.error('!!! Unable to create session driver !!!');
             console.error(error); 
             throw error; 
         }
     });
 
     //Remove sau mỗi case
-    beforeEach(async() => {
-        const isAppInstalled = await driver.isAppInstalled(APP_MAIN_PACKAGE);
-        if(isAppInstalled) {
-            await driver.removeApp(APP_MAIN_PACKAGE)
-        }
-        await driver.pause(2000);
-    })
+    // beforeEach(async() => {
+    //     const isAppInstalled = await driver.isAppInstalled(APP_MAIN_PACKAGE);
+    //     if(isAppInstalled) {
+    //         await driver.removeApp(APP_MAIN_PACKAGE)
+    //     }
+    //     await driver.pause(2000);
+    // })
 
     afterEach(async function () {
         if (!this.currentTest) return;
@@ -64,9 +78,9 @@ describe('Test flow deeplink', () => {
                     Buffer.from(screenshot, 'base64'),           
                     'image/png'                                    
                 );
-                console.log(`[Allure] Đã đính kèm ảnh chụp màn hình lỗi cho: ${this.currentTest.title}`);
+                console.log(`[Allure] A screenshot of the error has been attached: ${this.currentTest.title}`);
             } catch (allureError) {
-                console.error('[Allure] Không thể chụp ảnh màn hình:', allureError);
+                console.error('[Allure] Unable to take a screenshot:', allureError);
             }
         }   else if (this.currentTest.state === 'passed') {
             // Trường hợp thành công: Lấy chính xác Title từ App đã lưu trong biến tạm
@@ -280,6 +294,10 @@ describe('Test flow deeplink', () => {
     //     await allure.step('Click Android App link ', async() => {
     //         await deeplinkPage.handleGmailLink();
     //         await driver.pause(5000);
+    //     })
+
+    //     await allure.step('Click Open on Play Store', async() => {
+    //         await deeplinkPage.handlePlayStoreRedirect('open');
     //     })
 
     //     await allure.step('Verify invite code and register ', async() => {
